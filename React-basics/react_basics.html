@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+    <style>
+      body{
+        font-family: Arial;
+        margin: 0px;
+      }
+
+      button {
+        padding: 10px 20px;
+        color: white;
+        border-radius: 5px;
+        border: none;
+        background-color: rgb(0, 123, 255);
+        margin-right: 10px;
+        font-size: 15px;
+      }
+
+      .timer-container {
+        background-color: rgb(222, 222, 222);
+          display: flex;
+          justify-content: center;
+          height: 100vh;
+          align-items: center;
+      }
+
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+      
+
+      function App() {
+       // const buttonRef = React.useRef(null);
+
+        var [count,setCount] = React.useState(0);
+        const [ isAutoClicking, setIsAutoCicking ] = React.useState(false);
+
+        function buttonCounter() {
+          setCount(prev => prev + 1);
+        }
+
+        React.useEffect(() => {
+          //const buttonElem = buttonRef.current;
+          let intervalId;
+
+          if (isAutoClicking) {
+            intervalId = setInterval(() => {
+              setCount(prev => prev + 1);
+            }, 1000);
+          };
+          
+          return() => {
+            if (intervalId) {
+              clearInterval(intervalId);
+            }
+          };
+        }, [isAutoClicking]);
+
+        function reset() {
+          setCount(0);
+        }
+
+        function toggleAutoClick() {
+          setIsAutoCicking(prev => !prev);
+        };
+
+        return(
+          <div className="timer-container">
+            <button onClick={buttonCounter}>
+              Clicked {count} {count===1 
+                ? "time" 
+                : "times"
+              }
+              </button>
+            <button onClick={reset}>Reset</button>
+            <button
+              onClick={toggleAutoClick}
+            >
+            {isAutoClicking 
+              ? "Stop "
+              : "Start "
+            }
+            Auto Click
+            </button>
+          </div>
+        );
+      }
+
+      const container = document.querySelector('.js-container');
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
