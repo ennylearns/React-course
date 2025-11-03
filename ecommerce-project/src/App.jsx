@@ -1,8 +1,8 @@
 import { Route, Routes } from 'react-router'
 import HomePage from './pages/HomePage.jsx'
-import CheckOut from './pages/CheckOut.jsx'
-import Orders from './pages/Orders.jsx'
-import Tracking from './pages/Tracking.jsx'
+import CheckoutPage from './pages/CheckoutPage.jsx'
+import OrdersPage from './pages/OrdersPage.jsx'
+import TrackingPage from './pages/TrackingPage.jsx'
 import './App.css'
 
 function App() {
@@ -11,9 +11,9 @@ function App() {
     <>
       <Routes>
         <Route index element={<HomePage />} />
-        <Route path='/checkout' element={<CheckOut />} />
-        <Route path='/orders' element={<Orders />} />
-        <Route path='/tracking' element={<Tracking />} />
+        <Route path='/checkout' element={<CheckoutPage />} />
+        <Route path='/orders' element={<OrdersPage />} />
+        <Route path='/tracking' element={<TrackingPage />} />
       </Routes>
     </>
   )

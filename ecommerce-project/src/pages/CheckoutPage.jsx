@@ -1,8 +1,8 @@
-import './CheckOut.css';
+import './CheckoutPage.css';
 import './checkout-header.css';
 
 
-function CheckOut() {
+function CheckoutPage() {
   return (
     <>
     <title>Checkout</title>
@@ -211,4 +211,4 @@ function CheckOut() {
   );
 }
 
-export default CheckOut;
+export default CheckoutPage;

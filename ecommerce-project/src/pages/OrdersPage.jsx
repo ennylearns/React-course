@@ -1,7 +1,7 @@
 import './header.css';
-import './Orders.css';
+import './OrdersPage.css';
 
-function Orders() {
+function OrdersPage() {
   return (
     <>
       <title>Orders</title>
@@ -167,4 +167,4 @@ function Orders() {
   );
 }
 
-export default Orders;
+export default OrdersPage;
