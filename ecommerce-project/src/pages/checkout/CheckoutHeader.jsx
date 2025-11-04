@@ -1,5 +1,8 @@
 import "./checkout-header.css";
 import { Link } from "react-router";
+import logoImg from "../../assets/images/logo.png";
+import mobileLogoImg from "../../assets/images/mobile-logo.png";
+import checkoutLockIconImg from "../../assets/images/icons/checkout-lock-icon.png";
 
 function CheckoutHeader() {
   return (
@@ -7,8 +10,8 @@ function CheckoutHeader() {
       <div className="header-content">
         <div className="checkout-header-left-section">
           <Link to="/">
-            <img className="logo" src="images/logo.png" />
-            <img className="mobile-logo" src="images/mobile-logo.png" />
+            <img className="logo" src={logoImg} />
+            <img className="mobile-logo" src={mobileLogoImg} />
           </Link>
         </div>
 
@@ -21,7 +24,7 @@ function CheckoutHeader() {
         </div>
 
         <div className="checkout-header-right-section">
-          <img src="images/icons/checkout-lock-icon.png" />
+          <img src={checkoutLockIconImg} />
         </div>
       </div>
     </div>

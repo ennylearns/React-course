@@ -1,5 +1,6 @@
 import Header from '../components/Header';
 import './OrdersPage.css';
+import buyAgainImg from '../assets/images/icons/buy-again.png';
 
 function OrdersPage() {
   return (
@@ -45,7 +46,7 @@ function OrdersPage() {
                 <button className="buy-again-button button-primary">
                   <img
                     className="buy-again-icon"
-                    src="images/icons/buy-again.png"
+                    src={buyAgainImg}
                   />
                   <span className="buy-again-message">Add to Cart</span>
                 </button>
@@ -72,7 +73,7 @@ function OrdersPage() {
                 <button className="buy-again-button button-primary">
                   <img
                     className="buy-again-icon"
-                    src="images/icons/buy-again.png"
+                    src={buyAgainImg}
                   />
                   <span className="buy-again-message">Add to Cart</span>
                 </button>
@@ -119,7 +120,7 @@ function OrdersPage() {
                 <button className="buy-again-button button-primary">
                   <img
                     className="buy-again-icon"
-                    src="images/icons/buy-again.png"
+                    src={buyAgainImg}
                   />
                   <span className="buy-again-message">Add to Cart</span>
                 </button>
