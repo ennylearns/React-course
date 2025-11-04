@@ -4,6 +4,7 @@ import './OrdersPage.css';
 function OrdersPage() {
   return (
     <>
+      <link rel="icon"  href="/orders-favicon.png" />
       <title>Orders</title>
       <Header />
 

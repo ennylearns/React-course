@@ -4,6 +4,7 @@ import "./HomePage.css";
 function HomePage() {
   return (
     <>
+      <link rel="icon"  href="/home-favicon.png" />
       <title>Ecommerce Project</title>
       <Header />
 
