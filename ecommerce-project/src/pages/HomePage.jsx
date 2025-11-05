@@ -1,9 +1,19 @@
+import axios from "axios";
+import { useState, useEffect } from "react";
 import Header from "../components/Header";
 import "./HomePage.css";
 import checkMarkImg from "../assets/images/icons/checkmark.png";
-import { products } from "../../starting-code/data/products.js";
 
 function HomePage() {
+  const [products, setProducts] = useState([]);
+  
+  useEffect(() => {
+    axios.get("http://localhost:3000/api/products/")
+    .then((response) => {
+      setProducts(response.data);
+    });
+  }, []);
+
   return (
     <>
       <link rel="icon" href="/home-favicon.png" />
@@ -14,12 +24,9 @@ function HomePage() {
         <div className="products-grid">
           {products.map((product) => {
             return (
-              <div key={ product.id } className="product-container">
+              <div key={product.id} className="product-container">
                 <div className="product-image-container">
-                  <img
-                    className="product-image"
-                    src={product.image}
-                  />
+                  <img className="product-image" src={product.image} />
                 </div>
 
                 <div className="product-name limit-text-to-2-lines">
@@ -29,12 +36,18 @@ function HomePage() {
                 <div className="product-rating-container">
                   <img
                     className="product-rating-stars"
-                    src={`images/ratings/rating-${product.rating.stars * 10}.png`}
+                    src={`images/ratings/rating-${
+                      product.rating.stars * 10
+                    }.png`}
                   />
-                  <div className="product-rating-count link-primary">{product.rating.count}</div>
+                  <div className="product-rating-count link-primary">
+                    {product.rating.count}
+                  </div>
                 </div>
 
-                <div className="product-price">${(product.priceCents / 100).toFixed(2)}</div>
+                <div className="product-price">
+                  ${(product.priceCents / 100).toFixed(2)}
+                </div>
 
                 <div className="product-quantity-container">
                   <select>
