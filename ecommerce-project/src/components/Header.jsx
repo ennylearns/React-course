@@ -6,7 +6,12 @@ import cartIconImg from '../assets/images/icons/cart-icon.png';
 import searchIconImg from '../assets/images/icons/search-icon.png';
 
 
-function Header() {
+function Header({ cartItems }) {
+  let totalQuantity = 0;
+  cartItems.forEach((cartItem) => {
+    totalQuantity += cartItem.quantity; 
+  });
+
   return (
     <div className="header">
       <div className="left-section">
@@ -31,7 +36,7 @@ function Header() {
 
         <NavLink className="cart-link header-link" to="/checkout">
           <img className="cart-icon" src={cartIconImg} />
-          <div className="cart-quantity">3</div>
+          <div className="cart-quantity">{totalQuantity}</div>
           <div className="cart-text">Cart</div>
         </NavLink>
       </div>
