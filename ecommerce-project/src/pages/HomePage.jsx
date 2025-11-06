@@ -1,24 +1,19 @@
-import axios from "axios";
-import { useState, useEffect } from "react";
+import axios from 'axios';
+import { useState, useEffect } from 'react';
 import Header from "../components/Header";
 import "./HomePage.css";
 import checkMarkImg from "../assets/images/icons/checkmark.png";
+import {formatMoney} from '../utils/money';
 
-function HomePage() {
+
+function HomePage({ cartItems }) {
   const [products, setProducts] = useState([]);
-  const [cartItems, setCartItems] = useState([]);
-
   useEffect(() => {
     axios.get("/api/products/")
-    .then((response) => {
-      setProducts(response.data);
-    });
-
-    axios.get("/api/cart-items")
-    .then((response) => {
-      setCartItems(response.data);
-    });
-  }, []);
+      .then((response) => {
+        setProducts(response.data);
+      });
+  }, []); // empty dependency array
 
   return (
     <>
@@ -52,7 +47,7 @@ function HomePage() {
                 </div>
 
                 <div className="product-price">
-                  ${(product.priceCents / 100).toFixed(2)}
+                  {formatMoney(product.priceCents)}
                 </div>
 
                 <div className="product-quantity-container">
