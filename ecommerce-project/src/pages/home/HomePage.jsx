@@ -10,10 +10,12 @@ function HomePage({ cartItems }) {
   const [products, setProducts] = useState([]);
   
   useEffect(() => {
-    axios.get("/api/products/")
-      .then((response) => {
-        setProducts(response.data);
-      });
+    const getProductsData = async () => {
+      const response = await axios.get("/api/products/");
+      setProducts(response.data);
+    }
+   
+    getProductsData();
   }, []); // empty dependency array
 
   return (
