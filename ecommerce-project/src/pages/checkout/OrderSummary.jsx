@@ -3,7 +3,7 @@ import CartItemDetails from "./CartItemDetails";
 import DeliveryDate from "./DeliveryDate";
 
 
-function OrderSummary({ cartItems, deliveryOptions }) {
+function OrderSummary({ cartItems, deliveryOptions, loadCartData }) {
   return (
     <div className="order-summary">
       {deliveryOptions.length > 0 &&
@@ -17,7 +17,7 @@ function OrderSummary({ cartItems, deliveryOptions }) {
               <div className="cart-item-details-grid">
                 <CartItemDetails cartItem={cartItem} />
 
-                <DeliveryOptions cartItem={cartItem} deliveryOptions={deliveryOptions} />
+              <DeliveryOptions cartItem={cartItem} deliveryOptions={deliveryOptions} loadCartData={loadCartData} />
               </div>
             </div>
           );

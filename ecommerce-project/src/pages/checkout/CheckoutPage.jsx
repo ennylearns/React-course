@@ -6,7 +6,7 @@ import OrderSummary from "./orderSummary";
 import PaymentSummary from "./PaymentSummary";
 
 
-function CheckoutPage({ cartItems }) {
+function CheckoutPage({ cartItems, loadCartData }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
 
@@ -20,7 +20,7 @@ function CheckoutPage({ cartItems }) {
     }
        
     getCheckoutData();
-  }, []);
+  }, [cartItems]);
 
   let totalQuantity = 0;
   cartItems.forEach((cartItem) => {
@@ -39,6 +39,7 @@ function CheckoutPage({ cartItems }) {
           <OrderSummary
             cartItems={cartItems}
             deliveryOptions={deliveryOptions}
+            loadCartData={loadCartData}
           />
          
           <PaymentSummary paymentSummary={paymentSummary} />
