@@ -1,12 +1,42 @@
+import { useParams } from 'react-router';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
 import Header from '../components/Header';
 import './TrackingPage.css';
+import dayjs from 'dayjs';
 
-function TrackingPage() {
+function TrackingPage({ cartItems }) {
+  const { orderId, productId } = useParams();
+  const [order, setOrder ] = useState(null);
+
+  useEffect(() => {
+    const getTrackingData = async () => {
+      const response = await axios.get(`/api/orders/${orderId}?expand=products`);
+      setOrder(response.data);
+
+    }
+
+    getTrackingData();
+  }, [orderId]);
+
+  if (!order) { return (null); }
+
+  const orderProduct = order.products.find((p) => p.productId.toString() === productId);
+
+  const totalDeliveryTimeMs = orderProduct.estimatedDeliveryTimeMs - order.orderTimeMs;
+  const timePassedMs = totalDeliveryTimeMs * 0.3;
+  const deliveryProgressPercentage = Math.min((timePassedMs / totalDeliveryTimeMs) * 100, 100);
+
+  const isPreparing = deliveryProgressPercentage < 33;
+  const isShipped = deliveryProgressPercentage >= 33 && deliveryProgressPercentage < 100;
+  const isDelivered = deliveryProgressPercentage === 100;
+  
+
   return (
     <>
       <link rel="icon"  href="/tracking-favicon.png" />
       <title>Tracking</title>
-      <Header />
+      <Header cartItems={cartItems} />
 
       <div className="tracking-page">
         <div className="order-tracking">
@@ -14,27 +44,27 @@ function TrackingPage() {
             View all orders
           </a>
 
-          <div className="delivery-date">Arriving on Monday, June 13</div>
+          <div className="delivery-date">Arriving on {dayjs(orderProduct.estimatedDeliveryTimeMs).format('MMMM D')}</div>
 
           <div className="product-info">
-            Black and Gray Athletic Cotton Socks - 6 Pairs
+            {orderProduct.product.name}
           </div>
 
-          <div className="product-info">Quantity: 1</div>
+          <div className="product-info">Quantity: {orderProduct.quantity}</div>
 
           <img
             className="product-image"
-            src="images/products/athletic-cotton-socks-6-pairs.jpg"
+            src={orderProduct.product.image}
           />
 
           <div className="progress-labels-container">
-            <div className="progress-label">Preparing</div>
-            <div className="progress-label current-status">Shipped</div>
-            <div className="progress-label">Delivered</div>
+            <div className={`progress-label  ${isPreparing && 'current-status'}`} >Preparing</div>
+            <div className={`progress-label ${isShipped && 'current-status'}`} >Shipped</div>
+            <div className={`progress-label ${isDelivered && 'current-status'}`}>Delivered</div>
           </div>
 
           <div className="progress-bar-container">
-            <div className="progress-bar"></div>
+            <div className="progress-bar" style={{ width: `${deliveryProgressPercentage}%` }}></div>
           </div>
         </div>
       </div>

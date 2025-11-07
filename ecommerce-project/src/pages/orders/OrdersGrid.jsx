@@ -24,7 +24,7 @@ function OrdersGrid({ orders }) {
                         {orderProduct.product.name}
                       </div>
                       <div className="product-delivery-date">
-                        Arriving on:{" "}
+                        Arriving on:
                         {dayjs(orderProduct.estimatedDeliveryTimeMs).format(
                           "MMMM D"
                         )}
@@ -39,7 +39,7 @@ function OrdersGrid({ orders }) {
                     </div>
 
                     <div className="product-actions">
-                      <a href="/tracking">
+                      <a href={`/tracking/${order.id}/${orderProduct.productId}`}>
                         <button className="track-package-button button-secondary">
                           Track package
                         </button>
