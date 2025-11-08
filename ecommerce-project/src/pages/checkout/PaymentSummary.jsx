@@ -8,7 +8,7 @@ function PaymentSummary({ paymentSummary, loadCartData }) {
 
   const placeOrder = async () => {
     await axios.post('/api/orders');
-    loadCartData();
+    await loadCartData();
     navigate('/orders');
   }
 

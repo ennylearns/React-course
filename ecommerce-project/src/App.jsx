@@ -28,7 +28,7 @@ function App() {
           path="/checkout"
           element={<CheckoutPage cartItems={cartItems} loadCartData={loadCartData} />}
         />
-        <Route path="/orders" element={<OrdersPage cartItems={cartItems} />} />
+        <Route path="/orders" element={<OrdersPage cartItems={cartItems} loadCartData={loadCartData} />} />
         <Route
           path="/tracking/:orderId/:productId"
           element={<TrackingPage cartItems={cartItems} />}
