@@ -19,7 +19,7 @@ function OrderSummary({ cartItems, deliveryOptions, loadCartData }) {
               <DeliveryDate cartItem={cartItem} deliveryOptions={deliveryOptions} />
 
               <div className="cart-item-details-grid">
-                <CartItemDetails cartItem={cartItem} deleteCartItem={deleteCartItem} />
+                <CartItemDetails cartItem={cartItem} deleteCartItem={deleteCartItem} loadCartData={loadCartData} />
 
               <DeliveryOptions cartItem={cartItem} deliveryOptions={deliveryOptions} loadCartData={loadCartData} />
               </div>
