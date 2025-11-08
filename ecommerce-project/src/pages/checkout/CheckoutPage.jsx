@@ -42,7 +42,7 @@ function CheckoutPage({ cartItems, loadCartData }) {
             loadCartData={loadCartData}
           />
          
-          <PaymentSummary paymentSummary={paymentSummary} />
+          <PaymentSummary paymentSummary={paymentSummary} loadCartData={loadCartData} />
           
         </div>
       </div>

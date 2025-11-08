@@ -1,6 +1,17 @@
+import axios from "axios";
+import { useNavigate } from "react-router";
 import { formatMoney } from "../../utils/money";
 
-function PaymentSummary({ paymentSummary }) {
+
+function PaymentSummary({ paymentSummary, loadCartData }) {
+  const navigate = useNavigate();
+
+  const placeOrder = async () => {
+    await axios.post('/api/orders');
+    loadCartData();
+    navigate('/orders');
+  }
+
   return (
     <div className="payment-summary">
       <div className="payment-summary-title">Payment Summary</div>
@@ -41,7 +52,7 @@ function PaymentSummary({ paymentSummary }) {
             </div>
           </div>
 
-          <button className="place-order-button button-primary">
+          <button className="place-order-button button-primary" onClick={placeOrder}>
             Place your order
           </button>
         </>
