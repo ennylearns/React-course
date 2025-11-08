@@ -11,16 +11,23 @@ function CheckoutPage({ cartItems, loadCartData }) {
   const [paymentSummary, setPaymentSummary] = useState(null);
 
   useEffect(() => {
-    const getCheckoutData = async () => {
+    const getDeliveryOptionsData = async () => {
       let response = await axios.get("/api/delivery-options?expand=estimatedDeliveryTime");
       setDeliveryOptions(response.data);
 
-      response = await axios.get("/api/payment-summary");
-      setPaymentSummary(response.data);
     }
        
-    getCheckoutData();
+    getDeliveryOptionsData();
   }, [cartItems]);
+
+  useEffect(() => {
+    const getPaymentsummary = async () => {
+      const response = await axios.get("/api/payment-summary");
+      setPaymentSummary(response.data);
+    }
+
+    getPaymentsummary();
+  }, [cartItems])
 
   let totalQuantity = 0;
   cartItems.forEach((cartItem) => {
