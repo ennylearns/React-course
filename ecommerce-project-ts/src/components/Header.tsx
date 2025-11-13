@@ -8,6 +8,7 @@ import searchIconImg from '../assets/images/icons/search-icon.png';
 
 type HeaderProps = {
   cartItems: {
+    id: string,
     productId: string;
     quantity: number;
     deliveryOptionId: string;

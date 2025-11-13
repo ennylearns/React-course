@@ -2,8 +2,17 @@ import { useEffect, useRef } from 'react';
 import ChatMessage from './ChatMessage.jsx';
 import './ChatMessages.css';
 
+type ChatMessagesProps = {
+  chatMessages: {
+    sender: string,
+    message: string,
+    id: string,
+    time: number,
+  }[];
+}
+
 function useAutoScroll(dependencies) {
-  const Ref = useRef(null);
+  const Ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const containerElem = Ref.current;
@@ -15,7 +24,7 @@ function useAutoScroll(dependencies) {
   return(Ref);
 }
 
-function ChatMessages({ chatMessages }) {
+function ChatMessages({ chatMessages }: ChatMessagesProps) {
   const chatMessagesRef = useAutoScroll(chatMessages);
 
   return(
