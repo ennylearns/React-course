@@ -1,4 +1,4 @@
-import { Link, NavLink, useNavigate, useSearchParams } from 'react-router';
+import { NavLink, useNavigate, useSearchParams } from 'react-router';
 import { useState } from 'react';
 import './Header.css';
 import logoWhiteImg from '../assets/images/logo-white.png';

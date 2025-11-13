@@ -1,4 +1,4 @@
-import { Link, NavLink, useNavigate, useSearchParams } from 'react-router';
+import { NavLink, useNavigate, useSearchParams } from 'react-router';
 import { useState } from 'react';
 import './Header.css';
 import logoWhiteImg from '../assets/images/logo-white.png';
@@ -30,7 +30,11 @@ function Header({ cartItems }: HeaderProps) {
   const [ searchText, setSearchText ] = useState(ifSearchFromUrl);
   const navigate = useNavigate();
 
-  const saveSearchText = (event) => {
+  const saveSearchText = (event: {
+    target: {
+      value: string
+    }
+  }) => {
     setSearchText(event.target.value);
   }
 

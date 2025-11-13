@@ -11,7 +11,7 @@ type ChatMessagesProps = {
   }[];
 }
 
-function useAutoScroll(dependencies) {
+function useAutoScroll(dependencies: ChatMessagesProps) {
   const Ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
