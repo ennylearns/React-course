@@ -6,9 +6,15 @@ import mobileLogoWhiteImg from '../assets/images/mobile-logo-white.png';
 import cartIconImg from '../assets/images/icons/cart-icon.png';
 import searchIconImg from '../assets/images/icons/search-icon.png';
 
+type HeaderProps = {
+  cartItems: {
+    productId: string;
+    quantity: number;
+    deliveryOptionId: string;
+  }[];
+}
 
-
-function Header({ cartItems }) {
+function Header({ cartItems }: HeaderProps) {
  const [ searchParams ] = useSearchParams();
  const searchFromUrl = searchParams.get('search');
 
