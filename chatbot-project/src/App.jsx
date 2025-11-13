@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import ChatMessages from './components/ChatMessages.jsx'
 import ChatInput from './components/ChatInput.jsx'
 import { chatbot } from 'supersimpledev'
+import RobotImg from './assets/robot.png'
 
 import './App.css'
 
@@ -23,10 +24,15 @@ function App() {
     localStorage.setItem('messages', JSON.stringify(chatMessages));
   }, [chatMessages]);
 
- 
+  const title = `${chatMessages.length} messages`;
 
   return(
     <div className="app">
+      <title>{chatMessages.length > 0
+      ? title
+      : "Chatbot Project"
+      }</title>
+      <link rel="icon"  href={RobotImg} />
       <ChatMessages 
         chatMessages={chatMessages}
       />
