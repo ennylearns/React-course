@@ -3,7 +3,13 @@ import userProfileImage from '../assets/Enny-money.jpg';
 import './ChatMessage.css';
 import dayjs from 'dayjs';
 
-function ChatMessage({ sender, message, time }) {
+type  ChatMessagesProps = {
+  sender: string,
+  message: string,
+  time: number,
+}
+
+function ChatMessage({ sender, message, time }: ChatMessagesProps) {
   //const message = props.message;
   //const sender = props.sender;
   //const { message, sender } = props;
